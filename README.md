@@ -2,6 +2,8 @@
 
 This project is an interactive learning tool designed to help kids learn alphabets in multiple languages: Hindi, Kannada, Tamil, and English. The application provides a fun and engaging way to explore letters and their sounds.
 
+Public url: https://MukunthanML.github.io/Teaching-letters-for-Kids-with-audio/
+
 ## Features
 - **Hindi Varnamala**: Learn Hindi letters with interactive grids.
 - **Kannada and Tamil Alphabets**: Explore the alphabets of Kannada and Tamil.
