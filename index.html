@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>हिंदी वर्णमाला: Letters for Kids</title>
+    <style>
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            text-align: center;
+            background: linear-gradient(135deg, #f3e5f5, #e1f5fe);
+            padding: 20px;
+        }
+        .container {
+            max-width: 800px;
+            margin: auto;
+            background: white;
+            padding: 20px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+        }
+        h1 { color: #2c3e50; margin-bottom: 5px; }
+        p { color: #7f8c8d; margin-bottom: 20px; }
+        .section-title { background: #e67e22; color: white; padding: 10px; border-radius: 8px; margin: 20px 0; font-size: 1.2rem; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(80px, 1fr)); gap: 10px; }
+        .card { 
+            background: #fff; border: 2px solid #ddd; border-radius: 10px; padding: 15px 5px; 
+            font-size: 2rem; cursor: pointer; transition: all 0.2s; user-select: none;
+            display: flex; flex-direction: column; align-items: center; justify-content: center;
+        }
+        .card:hover { transform: scale(1.05); border-color: #3498db; background-color: #ebf5fb; }
+        .card:active { transform: scale(0.95); background-color: #d4e6f1; }
+        .pronunciation { font-size: 0.8rem; color: #95a5a6; margin-top: 5px; font-weight: normal; }
+        .speaker-icon { font-size: 1rem; margin-top: 5px; }
+        .example { font-size: 0.8rem; color: #34495e; margin-top: 5px; font-style: italic; }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Teaching letters for Kids with audio</h1>
+    <p>Click any letter to hear the sound!</p>
+
+    <div class="section-title">स्वर (Vowels)</div>
+    <div class="grid" id="swar-grid"></div>
+
+    <div class="section-title">व्यंजन (Consonants)</div>
+    <div class="grid" id="vyanjan-grid"></div>
+
+    <div class="section-title">English Alphabet</div>
+    <div class="grid" id="english-grid"></div>
+
+    <div class="section-title">Tamil Alphabet</div>
+    <div class="grid" id="tamil-grid"></div>
+
+    <div class="section-title">Kannada Alphabet</div>
+    <div class="grid" id="kannada-grid"></div>
+
+    <div class="section-title">Tamil Consonants</div>
+    <div class="grid" id="tamil-consonants-grid"></div>
+
+    <div class="section-title">Kannada Consonants</div>
+    <div class="grid" id="kannada-consonants-grid"></div>
+</div>
+
+<script>
+    const swar = [
+        {h: 'अ', e: 'a'}, {h: 'आ', e: 'aa'}, {h: 'इ', e: 'i'}, {h: 'ई', e: 'ee'},
+        {h: 'उ', e: 'u'}, {h: 'ऊ', e: 'oo'}, {h: 'ऋ', e: 'ri'}, {h: 'ए', e: 'e'},
+        {h: 'ऐ', e: 'ai'}, {h: 'ओ', e: 'o'}, {h: 'औ', e: 'au'}, {h: 'अं', e: 'ang'}, {h: 'अः', e: 'ah'}
+    ];
+
+    const vyanjan = [
+        'क', 'ख', 'ग', 'घ', 'ङ', 'च', 'छ', 'ज', 'झ', 'ञ',
+        'ट', 'ठ', 'ड', 'ढ', 'ण', 'त', 'थ', 'द', 'ध', 'न',
+        'प', 'फ', 'ब', 'भ', 'म', 'य', 'र', 'ल', 'व', 'श',
+        'ष', 'स', 'ह'
+    ];
+
+    const english = [
+        { h: 'A', e: 'ay' }, { h: 'B', e: 'bee' }, { h: 'C', e: 'see' },
+        { h: 'D', e: 'dee' }, { h: 'E', e: 'ee' }, { h: 'F', e: 'ef' },
+        { h: 'G', e: 'jee' }, { h: 'H', e: 'aitch' }, { h: 'I', e: 'eye' },
+        { h: 'J', e: 'jay' }, { h: 'K', e: 'kay' }, { h: 'L', e: 'el' },
+        { h: 'M', e: 'em' }, { h: 'N', e: 'en' }, { h: 'O', e: 'oh' },
+        { h: 'P', e: 'pee' }, { h: 'Q', e: 'cue' }, { h: 'R', e: 'ar' },
+        { h: 'S', e: 'ess' }, { h: 'T', e: 'tee' }, { h: 'U', e: 'you' },
+        { h: 'V', e: 'vee' }, { h: 'W', e: 'double-you' }, { h: 'X', e: 'ex' },
+        { h: 'Y', e: 'why' }, { h: 'Z', e: 'zee' }
+    ];
+
+    const tamil = [
+        'அ', 'ஆ', 'இ', 'ஈ', 'உ', 'ஊ', 'எ', 'ஏ', 'ஐ', 'ஒ', 'ஓ', 'ஔ'
+    ];
+
+    const kannada = [
+        'ಅ', 'ಆ', 'ಇ', 'ಈ', 'ಉ', 'ಊ', 'ಎ', 'ಏ', 'ಐ', 'ಒ', 'ಓ', 'ಔ'
+    ];
+
+    const tamilConsonants = [
+        'க', 'ங', 'ச', 'ஞ', 'ட', 'ண', 'த', 'ந', 'ப', 'ம', 'ய', 'ர', 'ல', 'வ', 'ழ', 'ள', 'ற', 'ன'
+    ];
+
+    const kannadaConsonants = [
+        'ಕ', 'ಖ', 'ಗ', 'ಘ', 'ಙ', 'ಚ', 'ಛ', 'ಜ', 'ಝ', 'ಞ', 'ಟ', 'ಠ', 'ಡ', 'ಢ', 'ಣ', 'ತ', 'ಥ', 'ದ', 'ಧ', 'ನ',
+        'ಪ', 'ಫ', 'ಬ', 'ಭ', 'ಮ', 'ಯ', 'ರ', 'ಲ', 'ವ', 'ಶ', 'ಷ', 'ಸ', 'ಹ', 'ಳ', 'ಕ್ಷ', 'ಜ್ಞ'
+    ];
+
+    function speak(text) {
+        window.speechSynthesis.cancel(); // Stop current audio
+        const msg = new SpeechSynthesisUtterance();
+        msg.text = text;
+        msg.lang = 'hi-IN'; // Set to Hindi
+        msg.rate = 0.8;    // Slightly slower for kids to hear clearly
+        window.speechSynthesis.speak(msg);
+    }
+
+    function createGrid(data, elementId, isObject = false) {
+        const grid = document.getElementById(elementId);
+        data.forEach(item => {
+            const card = document.createElement('div');
+            card.className = 'card';
+            card.innerHTML = isObject ? `${item.h}<div class='pronunciation'>${item.e}</div>` : item;
+            card.onclick = () => speak(isObject ? item.h : item);
+            grid.appendChild(card);
+        });
+    }
+
+    createGrid(swar, 'swar-grid', true);
+    createGrid(vyanjan, 'vyanjan-grid', false);
+    createGrid(english, 'english-grid', true);
+    createGrid(tamil, 'tamil-grid');
+    createGrid(kannada, 'kannada-grid');
+    createGrid(tamilConsonants, 'tamil-consonants-grid');
+    createGrid(kannadaConsonants, 'kannada-consonants-grid');
+</script>
+
+</body>
+</html>
